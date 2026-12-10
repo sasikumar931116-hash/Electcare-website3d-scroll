@@ -1,0 +1,12 @@
+{
+  "home-hero": {
+    "src": "/images/home-hero-1920.webp",
+    "alt": "Industrial electrical control panel cabinets and motor control center switchgear inside a modern facility",
+    "aspectRatio": "16:9"
+  },
+  "home-about": {
+    "src": "/images/home-about-1200.webp",
+    "alt": "Electrical control panel assembly workspace with DIN-rail circuit breakers, PLC modules, and organized wiring",
+    "aspectRatio": "3:2"
+  }
+}

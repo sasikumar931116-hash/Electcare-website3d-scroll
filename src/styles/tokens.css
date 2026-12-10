@@ -1,0 +1,104 @@
+:root {
+  --blue: #005CA4;
+  --green: #00AE4D;
+  --grey: #6C6C6C;
+
+  --primary: var(--blue);
+  --primary-hover: #004a85;
+  --primary-text: #005CA4;
+  --accent: var(--green);
+  --accent-text: #007A38;
+  --accent-bg: #007A38;
+  --navy: #062a4d;
+
+  --bg: #f5f8fb;
+  --surface: #ffffff;
+  --surface-2: #eaf0f6;
+  --text: #0f1b2a;
+  --text-muted: #5a6676;
+  --border: #d7e0ea;
+
+  --grad: linear-gradient(135deg, var(--blue), var(--green));
+  --grad-accessible: linear-gradient(110deg, var(--accent-text), var(--blue));
+  --grad-button: linear-gradient(110deg, var(--blue), var(--accent-bg));
+  --ring: color-mix(in srgb, var(--blue) 50%, var(--green));
+  --radius-sm: 8px;
+  --radius: 14px;
+  --radius-lg: 22px;
+  --shadow-1: 0 1px 2px rgb(6 42 77 / 0.06), 0 4px 14px rgb(6 42 77 / 0.07);
+  --shadow-2: 0 14px 44px rgb(6 42 77 / 0.18);
+  --glow-accent: 0 10px 26px rgb(0 174 77 / 0.35);
+  --glow-primary: 0 10px 26px rgb(0 92 164 / 0.2), 0 10px 26px rgb(0 174 77 / 0.18);
+  --on-dark: #eaf1f8;
+  --on-dark-muted: #c5d3e1;
+  --on-dark-accent: #3fd47f;
+  --on-navy-primary: #5aa9e6;
+  --transparent: transparent;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #071320;
+    --surface: #0e1e30;
+    --surface-2: #132840;
+    --text: #eaf1f8;
+    --text-muted: #9fb0c4;
+    --border: #21384f;
+    --primary-text: #5aa9e6;
+    --accent-text: #3fd47f;
+    --grad-accessible: linear-gradient(110deg, var(--on-dark-accent), var(--on-navy-primary));
+    --ring: rgb(90 169 230 / 0.3);
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #071320;
+  --surface: #0e1e30;
+  --surface-2: #132840;
+  --text: #eaf1f8;
+  --text-muted: #9fb0c4;
+  --border: #21384f;
+  --primary-text: #5aa9e6;
+  --accent-text: #3fd47f;
+  --grad-accessible: linear-gradient(110deg, var(--on-dark-accent), var(--on-navy-primary));
+  --ring: rgb(90 169 230 / 0.3);
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+a {
+  color: var(--accent-text);
+}
+
+.bg-navy {
+  background: var(--navy);
+  color: var(--on-dark);
+}
+
+.card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+}
+
+.btn-primary {
+  background-color: var(--blue);
+  background-image: var(--grad-button);
+  color: var(--on-dark);
+}
+
+.btn-primary:hover {
+  background-image: var(--grad-button);
+  box-shadow: var(--glow-primary);
+}
+
+.eyebrow {
+  color: var(--accent-text);
+}
