@@ -10,6 +10,7 @@ import './index.css'
 import './styles/typography.css'
 import './styles/photos.css'
 import './styles/interactions.css'
+import './styles/theme-solid.css'
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>

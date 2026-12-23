@@ -89,6 +89,7 @@ body {
   color: var(--text);
   background: var(--bg);
   overflow-x: hidden;
+  overflow-x: clip;
 }
 
 .premium-card {

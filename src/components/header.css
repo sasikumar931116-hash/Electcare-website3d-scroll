@@ -44,6 +44,10 @@
   margin-left: auto;
 }
 
+.hdr:not(.hdr--solid) .hdr__nav a {
+  text-shadow: 0 1px 10px rgb(0 0 0 / 0.65);
+}
+
 .hdr__nav a,
 .hdr__mobile a {
   position: relative;

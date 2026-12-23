@@ -3,7 +3,9 @@ import { Link } from 'react-router-dom'
 import AccentDots from '../components/AccentDots'
 import Picture from '../components/Picture.jsx'
 import Reveal from '../motion/Reveal.jsx'
+import AboutPanel from '../components/AboutPanel'
 import MaintenanceSection from '../components/MaintenanceSection'
+import TrustSection from '../components/TrustSection.jsx'
 import CTABanner from '../components/CTABanner'
 import {
   Wrench,
@@ -134,6 +136,7 @@ export default function About() {
       </section>
 
       {/* Core Values */}
+      <AboutPanel />
       <section className="section bg-gradient-to-b from-emerald-50/50 via-sky-50/40 to-white">
         <div className="container">
           <Reveal className="text-center mb-12">
@@ -236,6 +239,7 @@ export default function About() {
       </section>
 
       <WhyChooseElectcare items={aboutWhyItems} activeWhy={activeWhy} setActiveWhy={setActiveWhy} />
+      <TrustSection />
       <MaintenanceSection />
       <CTABanner />
     </div>

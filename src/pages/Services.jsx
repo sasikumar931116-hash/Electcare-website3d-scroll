@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import AccentDots from '../components/AccentDots'
 import Picture from '../components/Picture.jsx'
 import Reveal from '../motion/Reveal.jsx'
+import CoreHighlights from '../components/CoreHighlights.jsx'
 import MaintenanceSection from '../components/MaintenanceSection'
 import CTABanner from '../components/CTABanner'
 import {
@@ -266,6 +267,7 @@ export default function Services() {
         </div>
       </section>
 
+      <CoreHighlights />
       <ServiceExplorer />
       <MaintenanceSection />
       <PartnerLogos />

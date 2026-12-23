@@ -1,11 +1,11 @@
 :root {
-  --blue: #005CA4;
-  --green: #00AE4D;
-  --grey: #6C6C6C;
+  --blue: #005FA8;
+  --green: #00A650;
+  --grey: #555555;
 
   --primary: var(--blue);
   --primary-hover: #004a85;
-  --primary-text: #005CA4;
+  --primary-text: #005FA8;
   --accent: var(--green);
   --accent-text: #007A38;
   --accent-bg: #007A38;
