@@ -1,36 +1,84 @@
 %PDF-1.4
-1 0 obj
-<< /Type /Catalog /Pages 2 0 R >>
-endobj
-2 0 obj
-<< /Type /Pages /Kids [3 0 R] /Count 1 >>
-endobj
-3 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>
-endobj
-4 0 obj
-<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
-endobj
-5 0 obj
-<< /Length 390 >>
-stream
-BT /F1 24 Tf 72 720 Td (SAMPLE PLACEHOLDER) Tj ET
-BT /F1 16 Tf 72 680 Td (Electcare Solutions - Company Profile) Tj ET
-BT /F1 12 Tf 72 630 Td (This one-page document is a placeholder, not an approved company profile.) Tj ET
-BT /F1 12 Tf 72 605 Td (Replace it with verified company information before launch.) Tj ET
-BT /F1 10 Tf 72 70 Td (SAMPLE CONTENT - NOT FOR CLIENT DISTRIBUTION) Tj ET
-endstream
-endobj
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >> endobj
+4 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj
+5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >> endobj
+6 0 obj << /Length 4902 >> stream
+0 0.373 0.659 rg 0 720 595 122 re f
+0 0.651 0.314 rg 0 712 595 8 re f
+BT /F2 22 Tf 1 1 1 rg 1 0 0 1 44 792 Tm (ELECTCARE GLOBAL PRIVATE LIMITED) Tj ET
+BT /F1 11.5 Tf 0.85 0.94 1 rg 1 0 0 1 44 766 Tm (Feel the Excellence  |  Electrical Services, Trading & Industrial Automation) Tj ET
+BT /F1 9.5 Tf 0.82 0.96 0.88 rg 1 0 0 1 44 742 Tm (CIN: U27331TN2024PLC173781   |   PAN: AAHCH5637G   |   Hosur, Tamil Nadu, India) Tj ET
+0.93 0.96 0.985 rg 44 642 507 50 re f
+0 0.651 0.314 rg 44 642 4 50 re f
+BT /F2 15 Tf 0 0.373 0.659 rg 1 0 0 1 62 670 Tm (500+) Tj ET
+BT /F1 8 Tf 0.33 0.33 0.33 rg 1 0 0 1 62 654 Tm (Projects Completed) Tj ET
+BT /F2 15 Tf 0 0.373 0.659 rg 1 0 0 1 161 670 Tm (400+) Tj ET
+BT /F1 8 Tf 0.33 0.33 0.33 rg 1 0 0 1 161 654 Tm (Happy Clients) Tj ET
+BT /F2 15 Tf 0 0.373 0.659 rg 1 0 0 1 260 670 Tm (11+) Tj ET
+BT /F1 8 Tf 0.33 0.33 0.33 rg 1 0 0 1 260 654 Tm (Years Experience) Tj ET
+BT /F2 15 Tf 0 0.373 0.659 rg 1 0 0 1 359 670 Tm (24/7) Tj ET
+BT /F1 8 Tf 0.33 0.33 0.33 rg 1 0 0 1 359 654 Tm (Emergency Service) Tj ET
+BT /F2 15 Tf 0 0.373 0.659 rg 1 0 0 1 458 670 Tm (100%) Tj ET
+BT /F1 8 Tf 0.33 0.33 0.33 rg 1 0 0 1 458 654 Tm (Genuine Spares) Tj ET
+BT /F2 13 Tf 0 0.373 0.659 rg 1 0 0 1 44 610 Tm (COMPANY OVERVIEW) Tj ET
+0 0.651 0.314 rg 44 603 52 2 re f
+BT /F1 10 Tf 0.12 0.16 0.22 rg 1 0 0 1 44 584 Tm (Electcare Global Private Limited \(part of the SVG Group\) delivers reliable electrical) Tj ET
+BT /F1 10 Tf 0.12 0.16 0.22 rg 1 0 0 1 44 569 Tm (services, control panel manufacturing, industrial automation, trading, and genuine spare) Tj ET
+BT /F1 10 Tf 0.12 0.16 0.22 rg 1 0 0 1 44 554 Tm (supply solutions for continuous manufacturing plants across India.) Tj ET
+BT /F2 10 Tf 0 0.478 0.22 rg 1 0 0 1 44 534 Tm (Mission: Deliver exceptional electrical services that enhance efficiency, safety & reliability.) Tj ET
+BT /F2 13 Tf 0 0.373 0.659 rg 1 0 0 1 44 498 Tm (CORE SERVICES) Tj ET
+0 0.651 0.314 rg 44 491 52 2 re f
+0 0.651 0.314 rg 44 469 5 5 re f
+BT /F1 9.8 Tf 0.15 0.19 0.25 rg 1 0 0 1 56 468 Tm (Repairing & Emergency Response) Tj ET
+0 0.651 0.314 rg 44 451 5 5 re f
+BT /F1 9.8 Tf 0.15 0.19 0.25 rg 1 0 0 1 56 450 Tm (Annual Maintenance Contracts \(AMC\)) Tj ET
+0 0.651 0.314 rg 44 433 5 5 re f
+BT /F1 9.8 Tf 0.15 0.19 0.25 rg 1 0 0 1 56 432 Tm (Comprehensive Maintenance \(CMC\)) Tj ET
+0 0.651 0.314 rg 44 415 5 5 re f
+BT /F1 9.8 Tf 0.15 0.19 0.25 rg 1 0 0 1 56 414 Tm (Genuine OEM Spares Supply) Tj ET
+0 0.651 0.314 rg 44 397 5 5 re f
+BT /F1 9.8 Tf 0.15 0.19 0.25 rg 1 0 0 1 56 396 Tm (Retrofitting & System Upgrades) Tj ET
+0 0.373 0.659 rg 306 469 5 5 re f
+BT /F1 9.8 Tf 0.15 0.19 0.25 rg 1 0 0 1 318 468 Tm (Erection & Commissioning Support) Tj ET
+0 0.373 0.659 rg 306 451 5 5 re f
+BT /F1 9.8 Tf 0.15 0.19 0.25 rg 1 0 0 1 318 450 Tm (On-Site Service & Troubleshooting) Tj ET
+0 0.373 0.659 rg 306 433 5 5 re f
+BT /F1 9.8 Tf 0.15 0.19 0.25 rg 1 0 0 1 318 432 Tm (Preventive & Predictive Maintenance) Tj ET
+0 0.373 0.659 rg 306 415 5 5 re f
+BT /F1 9.8 Tf 0.15 0.19 0.25 rg 1 0 0 1 318 414 Tm (Remote / Online Technical Support) Tj ET
+0 0.373 0.659 rg 306 397 5 5 re f
+BT /F1 9.8 Tf 0.15 0.19 0.25 rg 1 0 0 1 318 396 Tm (Multi-Brand VFDs, PLCs, HMIs & SCADA) Tj ET
+BT /F2 13 Tf 0 0.373 0.659 rg 1 0 0 1 44 360 Tm (INDUSTRIES SERVED) Tj ET
+0 0.651 0.314 rg 44 353 52 2 re f
+BT /F1 10 Tf 0.15 0.19 0.25 rg 1 0 0 1 44 333 Tm (Sugar   |   Cement   |   Beverages   |   Chemicals   |   Steel   |   Paper   |   Water Treatment) Tj ET
+BT /F1 9.2 Tf 0.33 0.33 0.33 rg 1 0 0 1 44 315 Tm (Specialized sugar industry lifecycle support: Crushing, Processing, Refining & Packaging.) Tj ET
+BT /F2 13 Tf 0 0.373 0.659 rg 1 0 0 1 44 280 Tm (MULTI-BRAND OEM EXPERTISE & PARTNERS) Tj ET
+0 0.651 0.314 rg 44 273 52 2 re f
+BT /F1 10 Tf 0.15 0.19 0.25 rg 1 0 0 1 44 253 Tm (Inovance   |   ABB   |   Siemens   |   Danfoss   |   Omron) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.25 rg 1 0 0 1 44 236 Tm (Weintek   |   Schneider   |   Eaton   |   Mitsubishi   |   Polycab) Tj ET
+BT /F2 13 Tf 0 0.373 0.659 rg 1 0 0 1 44 200 Tm (KEY MILESTONES) Tj ET
+0 0.651 0.314 rg 44 193 52 2 re f
+BT /F1 9.5 Tf 0.15 0.19 0.25 rg 1 0 0 1 44 174 Tm (2017: Founded   |   2019: Trading Launched   |   2020: Control Panel Manufacturing) Tj ET
+BT /F1 9.5 Tf 0.15 0.19 0.25 rg 1 0 0 1 44 157 Tm (2023: 1.62 Acres in SIPCOT   |   2024: Rebranded to ElectCare   |   2025: Private Limited) Tj ET
+0.024 0.165 0.302 rg 0 0 595 114 re f
+0 0.651 0.314 rg 0 114 595 4 re f
+BT /F2 12 Tf 1 1 1 rg 1 0 0 1 44 86 Tm (CONTACT US) Tj ET
+BT /F1 9.5 Tf 0.9 0.94 0.98 rg 1 0 0 1 44 65 Tm (Plot No. 136, 7th Cross, Behind Brooke Bond, Kamaraj Nagar, Chinnaelasagiri,) Tj ET
+BT /F1 9.5 Tf 0.9 0.94 0.98 rg 1 0 0 1 44 50 Tm (Sipcot, Hosur - 635126, Krishnagiri District, Tamil Nadu, India) Tj ET
+BT /F2 10 Tf 0.32 0.9 0.58 rg 1 0 0 1 44 30 Tm (Phone: +91 8870719804     |     Email: venugopal@svgelectric.com     |     electcareglobal.com) Tj ET
+endstream endobj
 xref
-0 6
+0 7
 0000000000 65535 f 
 0000000009 00000 n 
 0000000058 00000 n 
 0000000115 00000 n 
-0000000241 00000 n 
-0000000311 00000 n 
-trailer
-<< /Size 6 /Root 1 0 R >>
+0000000251 00000 n 
+0000000321 00000 n 
+0000000396 00000 n 
+trailer << /Size 7 /Root 1 0 R >>
 startxref
-751
+5350
 %%EOF

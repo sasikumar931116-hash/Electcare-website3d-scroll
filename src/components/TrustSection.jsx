@@ -59,7 +59,7 @@ export default function TrustSection() {
           <h2>Built on reliability</h2>
         </Reveal>
 
-        <div className={`trust-marquee${lowPower ? ' trust-marquee--static' : ''}`} aria-label="Sample client names">
+        <div className={`trust-marquee${lowPower ? ' trust-marquee--static' : ''}`} aria-label="Industries served">
           <Sample />
           <div className="trust-marquee__track">
             {marqueeClients.map((client, index) => (
@@ -78,27 +78,29 @@ export default function TrustSection() {
           {stats.map(stat => <Stat key={stat.label} {...stat} />)}
         </div>
 
-        <div className="trust-testimonials">
-          {testimonials.map((testimonial, index) => (
-            <Reveal
-              key={testimonial.role}
-              delay={index * 0.08}
-              className="card trust-testimonial"
-            >
-              <Sample />
-              <p>“{testimonial.text}”</p>
-              <div className="trust-testimonial__author">
-                <i aria-hidden="true">
-                  {testimonial.name.split(' ').map(part => part[0]).join('')}
-                </i>
-                <div>
-                  <b>{testimonial.name}</b>
-                  <small>{testimonial.role}</small>
+        {testimonials.length > 0 && (
+          <div className="trust-testimonials">
+            {testimonials.map((testimonial, index) => (
+              <Reveal
+                key={testimonial.role}
+                delay={index * 0.08}
+                className="card trust-testimonial"
+              >
+                <Sample />
+                <p>“{testimonial.text}”</p>
+                <div className="trust-testimonial__author">
+                  <i aria-hidden="true">
+                    {testimonial.name.split(' ').map(part => part[0]).join('')}
+                  </i>
+                  <div>
+                    <b>{testimonial.name}</b>
+                    <small>{testimonial.role}</small>
+                  </div>
                 </div>
-              </div>
-            </Reveal>
-          ))}
-        </div>
+              </Reveal>
+            ))}
+          </div>
+        )}
 
         <div className="trust-certifications">
           <Sample />

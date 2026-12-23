@@ -6,6 +6,9 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "analyze": "node -e \"process.env.ANALYZE='true'; import('vite').then(m => m.build())\"",
+    "frames:mobile": "node scripts/generate-mobile-frames.mjs",
+    "pdf:profile": "node scripts/make-profile-pdf.mjs",
     "lint": "oxlint",
     "preview": "vite preview",
     "images": "node --env-file=.env scripts/fetch-images.mjs",

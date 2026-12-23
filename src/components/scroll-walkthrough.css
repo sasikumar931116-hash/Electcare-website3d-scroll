@@ -285,13 +285,16 @@ body.theme-solid .home-page .scroll-story__btn-primary:hover,
 }
 
 .scroll-story__counter {
-  padding: 0.36rem 0.78rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.34rem 0.78rem 0.34rem 0.44rem;
   border: 1px solid rgb(255 255 255 / 0.22);
   border-radius: 999px;
-  background: rgb(0 18 36 / 0.46);
+  background: rgb(0 18 36 / 0.5);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  color: rgb(255 255 255 / 0.88);
+  color: rgb(255 255 255 / 0.9);
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -299,6 +302,55 @@ body.theme-solid .home-page .scroll-story__btn-primary:hover,
   white-space: nowrap;
   text-shadow: 0 1px 6px rgb(0 0 0 / 0.5);
   box-shadow: 0 6px 20px rgb(0 0 0 / 0.22);
+}
+
+.scroll-story__ring {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  transform: rotate(-90deg);
+}
+
+.scroll-story__ring-track {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.2);
+  stroke-width: 2.5;
+}
+
+.scroll-story__ring-fill {
+  fill: none;
+  stroke-width: 2.75;
+  stroke-linecap: round;
+}
+
+.scroll-story__skip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.32rem 0.7rem;
+  border: 1px solid rgb(255 255 255 / 0.24);
+  border-radius: 999px;
+  background: rgb(0 18 36 / 0.46);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: rgb(255 255 255 / 0.9);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.scroll-story__skip-btn:hover {
+  border-color: #4cf097;
+  background: rgb(0 95 168 / 0.5);
+  color: #ffffff;
+}
+
+.scroll-story__mobile-nav {
+  display: none;
 }
 
 .scroll-story__counter-inner {
@@ -575,13 +627,62 @@ body.theme-solid .home-page .scroll-story__btn-primary:hover,
 
 /* Responsive adjustments */
 @media (max-width: 1024px) {
-  .scroll-story__rail {
+  .scroll-story__rail,
+  .scroll-story__skip-btn {
     display: none;
   }
 
   .scroll-story__rail-wrap {
     top: calc(82px + env(safe-area-inset-top, 0px));
     transform: none;
+  }
+
+  .scroll-story__mobile-nav {
+    position: absolute;
+    bottom: calc(3.65rem + env(safe-area-inset-bottom, 0px));
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 6;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.28rem;
+    border: 1px solid rgb(255 255 255 / 0.24);
+    border-radius: 999px;
+    background: rgb(0 18 36 / 0.56);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  .scroll-story__mobile-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    min-height: 30px;
+    padding: 0.28rem 0.68rem;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    box-shadow: none;
+    color: rgb(255 255 255 / 0.85);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .scroll-story__mobile-pill[aria-current='step'] {
+    background: linear-gradient(110deg, #005FA8, #00A650);
+    color: #ffffff;
+  }
+
+  .scroll-story__mobile-pill--skip {
+    border-left: 1px solid rgb(255 255 255 / 0.2);
+    border-radius: 0 999px 999px 0;
+    padding-left: 0.72rem;
+    text-transform: uppercase;
+    font-size: 0.66rem;
   }
 
   .home-contact__grid {

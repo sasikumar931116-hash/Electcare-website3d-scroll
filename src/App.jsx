@@ -1,6 +1,5 @@
-import { lazy, Suspense, useEffect, useState } from 'react'
+import { lazy, Suspense } from 'react'
 import { Routes, Route, useLocation } from 'react-router-dom'
-import { AnimatePresence } from 'framer-motion'
 import { DUR, EASE } from './motion/motion.js'
 import Intro from './motion/Intro.jsx'
 import PageTransition from './motion/PageTransition.jsx'
@@ -9,7 +8,7 @@ import WhatsAppFloat from './components/WhatsAppFloat.jsx'
 import ScrollProgress from './components/ScrollProgress.jsx'
 import BackToTop from './components/BackToTop.jsx'
 import Footer from './components/Footer'
-import WelcomeIntro from './components/WelcomeIntro'
+import RouteMeta from './components/RouteMeta.jsx'
 
 const Home = lazy(() => import('./pages/Home.jsx'))
 const About = lazy(() => import('./pages/About.jsx'))
@@ -21,30 +20,13 @@ const NotFound = lazy(() => import('./pages/NotFound.jsx'))
 
 function App() {
   const { pathname } = useLocation()
-  const [welcomeOpen, setWelcomeOpen] = useState(
-    () => window.sessionStorage.getItem('electcare-welcome-entered') !== 'true',
-  )
-
-  useEffect(() => {
-    if (!welcomeOpen) return
-
-    const previousOverflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    return () => {
-      document.body.style.overflow = previousOverflow
-    }
-  }, [welcomeOpen])
-
-  const enterWebsite = () => {
-    window.sessionStorage.setItem('electcare-welcome-entered', 'true')
-    setWelcomeOpen(false)
-  }
 
   return (
     <>
       <style>{`:root{--motion-fast:${DUR.fast}s;--motion-base:${DUR.base}s;--motion-slow:${DUR.slow}s;--motion-ease:cubic-bezier(${EASE.join(',')})}`}</style>
+      <RouteMeta />
       <Intro />
-      <div className="flex min-h-screen flex-col" inert={welcomeOpen}>
+      <div className="flex min-h-screen flex-col">
         <Header />
         <main className={`flex-1${pathname !== '/' && pathname !== '/contact' ? ' app-main--offset' : ''}`}>
           <PageTransition>
@@ -66,9 +48,6 @@ function App() {
         <ScrollProgress />
         <BackToTop />
       </div>
-      <AnimatePresence>
-        {welcomeOpen && <WelcomeIntro key="welcome" onEnter={enterWebsite} />}
-      </AnimatePresence>
     </>
   )
 }

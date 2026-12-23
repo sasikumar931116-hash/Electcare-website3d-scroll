@@ -7,28 +7,53 @@ import { resolve } from 'node:path'
 const VIRTUAL_FRAMES_ID = 'virtual:frame-sequence'
 const RESOLVED_VIRTUAL_FRAMES_ID = '\0' + VIRTUAL_FRAMES_ID
 
-function encodeFrameUrl(filename) {
+function encodeFrameUrl(folder, filename) {
   const encoded = encodeURIComponent(filename)
     .replace(/\(/g, '%28')
     .replace(/\)/g, '%29')
-  return `/frames/${encoded}`
+  return `/${folder}/${encoded}`
 }
 
-function detectFrames() {
-  const framesDir = resolve(process.cwd(), 'public/frames')
-  if (!existsSync(framesDir)) {
-    return { dir: framesDir, files: [], urls: [] }
+function scanFrameFolder(folder) {
+  const dir = resolve(process.cwd(), 'public', folder)
+  if (!existsSync(dir)) {
+    return { dir, files: [], urls: [] }
   }
 
   const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' })
-  const files = readdirSync(framesDir)
+  const files = readdirSync(dir)
     .filter((name) => name.toLowerCase().endsWith('.webp'))
     .sort((a, b) => collator.compare(a, b))
 
   return {
-    dir: framesDir,
+    dir,
     files,
-    urls: files.map(encodeFrameUrl),
+    urls: files.map((file) => encodeFrameUrl(folder, file)),
+  }
+}
+
+function validateFrameSequence(folder, files) {
+  if (files.length === 0) return
+  const nums = files
+    .map((name) => {
+      const match = name.match(/(\d+)\.webp$/i)
+      return match ? Number.parseInt(match[1], 10) : null
+    })
+    .filter((n) => n !== null)
+
+  if (nums.length !== files.length) {
+    console.warn(`[frame-sequence] ${folder}: some .webp filenames do not end with a frame index.`)
+    return
+  }
+
+  const gaps = []
+  for (let i = 1; i < nums.length; i += 1) {
+    if (nums[i] !== nums[i - 1] + 1) {
+      gaps.push(`${nums[i - 1]} -> ${nums[i]}`)
+    }
+  }
+  if (gaps.length > 0) {
+    console.warn(`[frame-sequence] ${folder}: detected numbering gap(s): ${gaps.join(', ')}`)
   }
 }
 
@@ -41,21 +66,27 @@ function frameSequencePlugin() {
     },
     load(id) {
       if (id !== RESOLVED_VIRTUAL_FRAMES_ID) return null
-      const { files, urls } = detectFrames()
-      const first = files[0] ?? ''
-      const last = files[files.length - 1] ?? ''
+      const desktop = scanFrameFolder('frames')
+      const mobile = scanFrameFolder('frames-mobile')
+      validateFrameSequence('public/frames', desktop.files)
+      validateFrameSequence('public/frames-mobile', mobile.files)
+
       return [
-        `export const FRAME_FILES = ${JSON.stringify(files)}`,
-        `export const FRAME_URLS = ${JSON.stringify(urls)}`,
-        `export const FRAME_COUNT = ${urls.length}`,
-        `export const FRAME_FIRST = ${JSON.stringify(first)}`,
-        `export const FRAME_LAST = ${JSON.stringify(last)}`,
+        `export const FRAME_FILES = ${JSON.stringify(desktop.files)}`,
+        `export const FRAME_URLS = ${JSON.stringify(desktop.urls)}`,
+        `export const MOBILE_FRAME_URLS = ${JSON.stringify(mobile.urls)}`,
+        `export const FRAME_COUNT = ${desktop.urls.length}`,
+        `export const FRAME_FIRST = ${JSON.stringify(desktop.files[0] ?? '')}`,
+        `export const FRAME_LAST = ${JSON.stringify(desktop.files[desktop.files.length - 1] ?? '')}`,
       ].join('\n')
     },
     configureServer(server) {
-      const framesDir = resolve(process.cwd(), 'public/frames')
-      if (!existsSync(framesDir)) return
-      server.watcher.add(framesDir)
+      const watchDirs = [
+        resolve(process.cwd(), 'public/frames'),
+        resolve(process.cwd(), 'public/frames-mobile'),
+      ].filter((d) => existsSync(d))
+      watchDirs.forEach((d) => server.watcher.add(d))
+
       const invalidate = (filePath) => {
         if (!filePath.toLowerCase().endsWith('.webp')) return
         const mod = server.moduleGraph.getModuleById(RESOLVED_VIRTUAL_FRAMES_ID)
@@ -73,9 +104,9 @@ function frameSequencePlugin() {
 const heroPreloadPlugin = {
   name: 'hero-image-preload',
   transformIndexHtml(html) {
-    const { urls } = detectFrames()
-    if (urls.length > 0) {
-      const firstFrameLink = `<link rel="preload" as="image" href="${urls[0]}" type="image/webp" fetchpriority="high" data-hero-preload />`
+    const desktop = scanFrameFolder('frames')
+    if (desktop.urls.length > 0) {
+      const firstFrameLink = `<link rel="preload" as="image" href="${desktop.urls[0]}" type="image/webp" fetchpriority="high" data-hero-preload />`
       if (/<link\b(?=[^>]*\bdata-hero-preload\b)[^>]*>/.test(html)) {
         return html.replace(/<link\b(?=[^>]*\bdata-hero-preload\b)[^>]*>/, firstFrameLink)
       }
@@ -86,17 +117,23 @@ const heroPreloadPlugin = {
   },
 }
 
+const analyze = process.env.ANALYZE === 'true'
+
 export default defineConfig({
   plugins: [
     react(),
     frameSequencePlugin(),
     heroPreloadPlugin,
-    visualizer({
-      filename: 'dist/stats.html',
-      gzipSize: true,
-      brotliSize: true,
-      open: false,
-    }),
+    ...(analyze
+      ? [
+          visualizer({
+            filename: 'dist/stats.html',
+            gzipSize: true,
+            brotliSize: true,
+            open: false,
+          }),
+        ]
+      : []),
   ],
   css: {
     postcss: './postcss.config.cjs',

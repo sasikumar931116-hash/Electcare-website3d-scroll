@@ -1,9 +1,9 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { ArrowRight, ChevronDown } from 'lucide-react'
-import { FRAME_COUNT, FRAME_URLS } from 'virtual:frame-sequence'
+import { ArrowDown, ArrowRight, ChevronDown } from 'lucide-react'
+import { FRAME_COUNT, FRAME_URLS, MOBILE_FRAME_URLS } from 'virtual:frame-sequence'
 import AccentDots from './AccentDots.jsx'
 import './scroll-walkthrough.css'
 
@@ -15,6 +15,9 @@ const CHECKPOINTS = [
   { id: 'support', num: '03', name: '24/7 Support', label: '03 · 24/7 Support', progress: 0.84 },
 ]
 
+const RING_RADIUS = 11
+const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS
+
 function clamp01(value) {
   return Math.max(0, Math.min(1, value))
 }
@@ -25,6 +28,15 @@ function easeOutCubic(t) {
 
 function easeInOutQuad(t) {
   return t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2
+}
+
+function shouldUseMobileFrames() {
+  if (typeof window === 'undefined') return false
+  if (MOBILE_FRAME_URLS.length === 0) return false
+  const narrow = window.innerWidth < 768
+  const conn = typeof navigator !== 'undefined' ? navigator.connection : undefined
+  const slow = Boolean(conn?.saveData || ['slow-2g', '2g', '3g'].includes(conn?.effectiveType))
+  return narrow || slow
 }
 
 function getPanelState(progress, index) {
@@ -88,6 +100,7 @@ function getActiveCheckpoint(progress) {
 }
 
 export default function ScrollWalkthrough() {
+  const ringGradId = useId()
   const containerRef = useRef(null)
   const stageRef = useRef(null)
   const exitFadeRef = useRef(null)
@@ -95,15 +108,24 @@ export default function ScrollWalkthrough() {
   const ctxRef = useRef(null)
   const panelRefs = useRef([])
   const cueRef = useRef(null)
+  const progressRingRef = useRef(null)
 
   const imagesRef = useRef([])
   const loadedRef = useRef([])
   const currentFrameRef = useRef(0)
   const lastDrawnRef = useRef(-1)
+  const activeIndexRef = useRef(0)
   const canvasSizeRef = useRef({ width: 0, height: 0, dpr: 1 })
   const isVisibleRef = useRef(true)
 
-  const [loadPercent, setLoadPercent] = useState(FRAME_COUNT === 0 ? 100 : 0)
+  // Choose adaptive lighter 960x540 frames on mobile / data-saver connections
+  const activeFrameUrls = useMemo(
+    () => (shouldUseMobileFrames() ? MOBILE_FRAME_URLS : FRAME_URLS),
+    [],
+  )
+  const totalFrames = activeFrameUrls.length || FRAME_COUNT
+
+  const [loadPercent, setLoadPercent] = useState(totalFrames === 0 ? 100 : 0)
   const [activeIndex, setActiveIndex] = useState(0)
   const [reduceMotion, setReduceMotion] = useState(
     () =>
@@ -137,7 +159,7 @@ export default function ScrollWalkthrough() {
   const drawFrame = useCallback(
     (targetIndex, force = false) => {
       const canvas = canvasRef.current
-      if (!canvas || FRAME_COUNT === 0) return
+      if (!canvas || totalFrames === 0) return
 
       const drawIndex = findNearestLoaded(targetIndex)
       if (drawIndex === -1) return
@@ -190,15 +212,15 @@ export default function ScrollWalkthrough() {
       ctx.drawImage(img, offsetX, offsetY, drawW, drawH)
       lastDrawnRef.current = drawIndex
     },
-    [findNearestLoaded],
+    [findNearestLoaded, totalFrames],
   )
 
   // Preload all WebP frames with frame-0 priority + coarse stride pass + bounded concurrency
   useEffect(() => {
-    if (reduceMotion || FRAME_COUNT === 0) return undefined
+    if (reduceMotion || totalFrames === 0) return undefined
 
     let cancelled = false
-    const total = FRAME_COUNT
+    const total = totalFrames
     const images = new Array(total)
     const loaded = new Array(total).fill(false)
     imagesRef.current = images
@@ -250,7 +272,7 @@ export default function ScrollWalkthrough() {
           }
         }
         img.onerror = () => finish(false)
-        img.src = FRAME_URLS[index]
+        img.src = activeFrameUrls[index]
       })
 
     // Priority order: frame 0 first, then coarse stride for instant early scrubbing, then all remaining frames
@@ -289,7 +311,7 @@ export default function ScrollWalkthrough() {
     return () => {
       cancelled = true
     }
-  }, [drawFrame, reduceMotion])
+  }, [activeFrameUrls, drawFrame, reduceMotion, totalFrames])
 
   // Keep canvas crisp & properly scaled on viewport/container resizes
   useEffect(() => {
@@ -321,13 +343,70 @@ export default function ScrollWalkthrough() {
     }
   }, [drawFrame, reduceMotion])
 
-  // GSAP ScrollTrigger with scrub: 1.2 inertia driving frames, 3D text parallax & exit transition
+  const scrollToY = useCallback((targetY, duration = 1.05) => {
+    if (window.__lenis && typeof window.__lenis.scrollTo === 'function') {
+      window.__lenis.scrollTo(targetY, { duration })
+    } else {
+      window.scrollTo({ top: targetY, behavior: 'smooth' })
+    }
+  }, [])
+
+  const jumpToCheckpoint = useCallback(
+    (progress) => {
+      const container = containerRef.current
+      if (!container) return
+      const rect = container.getBoundingClientRect()
+      const startY = window.scrollY + rect.top
+      const scrollable = Math.max(1, container.offsetHeight - window.innerHeight)
+      scrollToY(startY + scrollable * progress, 1.1)
+    },
+    [scrollToY],
+  )
+
+  const skipToContact = useCallback(() => {
+    const contact = document.getElementById('contact')
+    if (!contact) return
+    const targetY = window.scrollY + contact.getBoundingClientRect().top - 64
+    scrollToY(Math.max(0, targetY), 1.0)
+  }, [scrollToY])
+
+  // Keyboard ArrowDown / ArrowUp navigation between walkthrough scenes
+  useEffect(() => {
+    if (reduceMotion) return undefined
+
+    const onKeyDown = (event) => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
+      if (!isVisibleRef.current) return
+
+      const tag = event.target?.tagName?.toLowerCase()
+      if (tag === 'input' || tag === 'textarea' || tag === 'select' || event.target?.isContentEditable) {
+        return
+      }
+
+      if (event.key === 'ArrowDown') {
+        if (activeIndexRef.current < CHECKPOINTS.length - 1) {
+          event.preventDefault()
+          jumpToCheckpoint(CHECKPOINTS[activeIndexRef.current + 1].progress)
+        }
+      } else if (event.key === 'ArrowUp') {
+        if (activeIndexRef.current > 0) {
+          event.preventDefault()
+          jumpToCheckpoint(CHECKPOINTS[activeIndexRef.current - 1].progress)
+        }
+      }
+    }
+
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [jumpToCheckpoint, reduceMotion])
+
+  // GSAP ScrollTrigger with scrub: 1.2 inertia driving frames, 3D text parallax, ring & exit transition
   useEffect(() => {
     if (reduceMotion) return undefined
     const container = containerRef.current
     if (!container) return undefined
 
-    const maxFrame = Math.max(0, FRAME_COUNT - 1)
+    const maxFrame = Math.max(0, totalFrames - 1)
     const playhead = { progress: 0 }
     let lastRoundedFrame = -1
     let lastActive = 0
@@ -351,6 +430,12 @@ export default function ScrollWalkthrough() {
         el.style.opacity = opacity.toFixed(3)
         el.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`
       })
+
+      // Update circular progress ring directly on SVG attribute (zero re-renders)
+      if (progressRingRef.current) {
+        const offset = RING_CIRCUMFERENCE * (1 - progress)
+        progressRingRef.current.style.strokeDashoffset = offset.toFixed(2)
+      }
 
       // Centered "Scroll to explore" cue fades away cleanly across 0%–8%
       if (cueRef.current) {
@@ -377,6 +462,7 @@ export default function ScrollWalkthrough() {
       const nextActive = getActiveCheckpoint(progress)
       if (nextActive !== lastActive) {
         lastActive = nextActive
+        activeIndexRef.current = nextActive
         setActiveIndex(nextActive)
       }
     }
@@ -415,36 +501,21 @@ export default function ScrollWalkthrough() {
       cancelAnimationFrame(refreshId)
       ctx.revert()
     }
-  }, [drawFrame, reduceMotion])
-
-  const jumpToCheckpoint = (progress) => {
-    const container = containerRef.current
-    if (!container) return
-    const rect = container.getBoundingClientRect()
-    const startY = window.scrollY + rect.top
-    const scrollable = Math.max(1, container.offsetHeight - window.innerHeight)
-    const targetY = startY + scrollable * progress
-
-    if (window.__lenis && typeof window.__lenis.scrollTo === 'function') {
-      window.__lenis.scrollTo(targetY, { duration: 1.1 })
-    } else {
-      window.scrollTo({ top: targetY, behavior: 'smooth' })
-    }
-  }
+  }, [drawFrame, reduceMotion, totalFrames])
 
   // Static fallback frames for prefers-reduced-motion users
   const staticBg = (idx) => {
-    if (!reduceMotion || FRAME_COUNT === 0) return undefined
-    const safeIdx = Math.min(FRAME_COUNT - 1, Math.max(0, idx))
+    if (!reduceMotion || totalFrames === 0) return undefined
+    const safeIdx = Math.min(totalFrames - 1, Math.max(0, idx))
     return {
-      backgroundImage: `linear-gradient(95deg, rgb(0 0 0 / 0.35), rgb(0 0 0 / 0.12)), url("${FRAME_URLS[safeIdx]}")`,
+      backgroundImage: `linear-gradient(95deg, rgb(0 0 0 / 0.35), rgb(0 0 0 / 0.12)), url("${activeFrameUrls[safeIdx]}")`,
     }
   }
 
   const activeCheckpoint = CHECKPOINTS[activeIndex]
   const totalLabel = String(CHECKPOINTS.length).padStart(2, '0')
-  const midFrame = Math.floor(FRAME_COUNT * 0.5)
-  const endFrame = Math.max(0, FRAME_COUNT - 1)
+  const midFrame = Math.floor(totalFrames * 0.5)
+  const endFrame = Math.max(0, totalFrames - 1)
 
   return (
     <section
@@ -589,10 +660,38 @@ export default function ScrollWalkthrough() {
           )}
         </div>
 
-        {/* Right-side interactive checkpoint rail + live scene counter */}
+        {/* Right-side interactive checkpoint rail + live scene counter with SVG progress ring */}
         {!reduceMotion && (
           <aside className="scroll-story__rail-wrap" aria-label="Walkthrough progress">
             <div className="scroll-story__counter" aria-live="polite">
+              <svg
+                className="scroll-story__ring"
+                viewBox="0 0 28 28"
+                aria-hidden="true"
+              >
+                <defs>
+                  <linearGradient id={ringGradId} x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor="#005FA8" />
+                    <stop offset="100%" stopColor="#00A650" />
+                  </linearGradient>
+                </defs>
+                <circle
+                  className="scroll-story__ring-track"
+                  cx="14"
+                  cy="14"
+                  r={RING_RADIUS}
+                />
+                <circle
+                  ref={progressRingRef}
+                  className="scroll-story__ring-fill"
+                  cx="14"
+                  cy="14"
+                  r={RING_RADIUS}
+                  stroke={`url(#${ringGradId})`}
+                  strokeDasharray={RING_CIRCUMFERENCE}
+                  strokeDashoffset={RING_CIRCUMFERENCE}
+                />
+              </svg>
               <span key={activeCheckpoint.id} className="scroll-story__counter-inner">
                 <strong>{activeCheckpoint.num}</strong>
                 <span className="scroll-story__counter-total"> / {totalLabel}</span>
@@ -616,7 +715,43 @@ export default function ScrollWalkthrough() {
                 </button>
               ))}
             </nav>
+
+            <button
+              type="button"
+              className="scroll-story__skip-btn"
+              onClick={skipToContact}
+              aria-label="Skip walkthrough to Contact section"
+            >
+              <span>Skip</span>
+              <ArrowDown size={13} aria-hidden="true" />
+            </button>
           </aside>
+        )}
+
+        {/* Mobile bottom clickable pill switcher (visible <= 1024px) */}
+        {!reduceMotion && (
+          <nav className="scroll-story__mobile-nav" aria-label="Mobile walkthrough scenes">
+            {CHECKPOINTS.map((cp, index) => (
+              <button
+                key={cp.id}
+                type="button"
+                className="scroll-story__mobile-pill"
+                aria-current={activeIndex === index ? 'step' : undefined}
+                aria-label={`Jump to ${cp.label}`}
+                onClick={() => jumpToCheckpoint(cp.progress)}
+              >
+                {cp.num}
+              </button>
+            ))}
+            <button
+              type="button"
+              className="scroll-story__mobile-pill scroll-story__mobile-pill--skip"
+              onClick={skipToContact}
+              aria-label="Skip to Contact section"
+            >
+              Contact <ArrowDown size={12} aria-hidden="true" />
+            </button>
+          </nav>
         )}
 
         {/* Centered pulsing scroll cue (0%–8% scroll) */}

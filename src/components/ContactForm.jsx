@@ -4,6 +4,7 @@ const CONTACT_PATTERN = /^(\+?\d[\d\s()-]{7,}|[^\s@]+@[^\s@]+\.[^\s@]+)$/
 
 export default function ContactForm() {
   const [status, setStatus] = useState('idle')
+  const [serverError, setServerError] = useState('')
   const [errors, setErrors] = useState({})
 
   const handleChange = (event) => {
@@ -14,7 +15,10 @@ export default function ContactForm() {
       delete next[field]
       return next
     })
-    if (status === 'error') setStatus('idle')
+    if (status === 'error') {
+      setStatus('idle')
+      setServerError('')
+    }
   }
 
   const handleSubmit = async (event) => {
@@ -25,6 +29,7 @@ export default function ContactForm() {
       name: String(formData.get('name') ?? '').trim(),
       contact: String(formData.get('contact') ?? '').trim(),
       message: String(formData.get('message') ?? '').trim(),
+      botField: String(formData.get('bot-field') ?? '').trim(),
     }
     const nextErrors = {}
 
@@ -39,25 +44,29 @@ export default function ContactForm() {
     setErrors(nextErrors)
     if (Object.keys(nextErrors).length > 0) return
 
-    const body = new URLSearchParams({
-      'form-name': 'enquiry',
-      name: values.name,
-      contact: values.contact,
-      message: values.message,
-      'bot-field': String(formData.get('bot-field') ?? ''),
-    })
-
     setStatus('sending')
+    setServerError('')
     try {
-      const response = await fetch('/', {
+      const response = await fetch('/api/enquiry', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: body.toString(),
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(values),
       })
-      if (!response.ok) throw new Error(`Enquiry submission failed with status ${response.status}`)
+      const data = await response.json().catch(() => ({}))
+      if (!response.ok) {
+        throw new Error(
+          data.error ||
+            "We couldn't send your enquiry. Please call +91 8870719804 or email venugopal@svgelectric.com.",
+        )
+      }
       form.reset()
       setStatus('done')
-    } catch {
+    } catch (err) {
+      setServerError(
+        err instanceof Error
+          ? err.message
+          : "We couldn't send your enquiry. Please call +91 8870719804 or try again.",
+      )
       setStatus('error')
     }
   }
@@ -75,17 +84,12 @@ export default function ContactForm() {
 
   return (
     <form
-      name="enquiry"
-      method="POST"
-      data-netlify="true"
-      netlify-honeypot="bot-field"
       onSubmit={handleSubmit}
       onChange={handleChange}
       noValidate
       aria-busy={status === 'sending'}
       className="enq"
     >
-      <input type="hidden" name="form-name" value="enquiry" />
       <p className="enq__honeypot" hidden>
         <label>
           Leave this field empty:
@@ -140,7 +144,8 @@ export default function ContactForm() {
       </button>
       {status === 'error' && (
         <small role="alert">
-          We couldn&apos;t send your enquiry. Please call +91 8870719804 or try again.
+          {serverError ||
+            "We couldn't send your enquiry. Please call +91 8870719804 or email venugopal@svgelectric.com."}
         </small>
       )}
     </form>
