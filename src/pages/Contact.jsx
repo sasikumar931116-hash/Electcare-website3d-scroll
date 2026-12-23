@@ -3,6 +3,7 @@ import AccentDots from '../components/AccentDots'
 import Picture from '../components/Picture.jsx'
 import Reveal from '../motion/Reveal.jsx'
 import ContactForm from '../components/ContactForm.jsx'
+import FaqSection from '../components/FaqSection.jsx'
 import { Phone, Mail, MapPin, Building, CreditCard, ArrowRight } from 'lucide-react'
 
 export default function Contact() {
@@ -121,6 +122,7 @@ export default function Contact() {
       </section>
 
       {/* Map */}
+      <FaqSection />
       <section className="section section--flush">
         <iframe
           title="Company Location"

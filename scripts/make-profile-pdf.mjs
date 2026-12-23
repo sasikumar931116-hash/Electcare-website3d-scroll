@@ -17,8 +17,8 @@ const addText = (x, y, font, size, r, g, b, text) => {
 }
 
 // Page size: A4 (595 x 842 pt)
-// Header banner: Primary Deep Blue (#005FA8 -> 0, 0.373, 0.659)
-addRect(0, 720, 595, 122, 0.0, 0.373, 0.659)
+// Header banner: Primary Deep Blue (#005FAB -> 0, 0.373, 0.659)
+addRect(0, 720, 595, 122, 0.0, 0.373, 0.671)
 // Accent bar: Vibrant Green (#00A650 -> 0, 0.651, 0.314)
 addRect(0, 712, 595, 8, 0.0, 0.651, 0.314)
 
@@ -38,12 +38,12 @@ const stats = [
 ]
 stats.forEach(([num, lbl], idx) => {
   const sx = 62 + idx * 99
-  addText(sx, 670, 'F2', 15, 0.0, 0.373, 0.659, num)
+  addText(sx, 670, 'F2', 15, 0.0, 0.373, 0.671, num)
   addText(sx, 654, 'F1', 8, 0.33, 0.33, 0.33, lbl)
 })
 
 // Company Overview
-addText(44, 610, 'F2', 13, 0.0, 0.373, 0.659, 'COMPANY OVERVIEW')
+addText(44, 610, 'F2', 13, 0.0, 0.373, 0.671, 'COMPANY OVERVIEW')
 addRect(44, 603, 52, 2, 0.0, 0.651, 0.314)
 addText(44, 584, 'F1', 10, 0.12, 0.16, 0.22, 'Electcare Global Private Limited (part of the SVG Group) delivers reliable electrical')
 addText(44, 569, 'F1', 10, 0.12, 0.16, 0.22, 'services, control panel manufacturing, industrial automation, trading, and genuine spare')
@@ -51,7 +51,7 @@ addText(44, 554, 'F1', 10, 0.12, 0.16, 0.22, 'supply solutions for continuous ma
 addText(44, 534, 'F2', 10, 0.0, 0.478, 0.22, 'Mission: Deliver exceptional electrical services that enhance efficiency, safety & reliability.')
 
 // Core Services (2 columns)
-addText(44, 498, 'F2', 13, 0.0, 0.373, 0.659, 'CORE SERVICES')
+addText(44, 498, 'F2', 13, 0.0, 0.373, 0.671, 'CORE SERVICES')
 addRect(44, 491, 52, 2, 0.0, 0.651, 0.314)
 
 const leftServices = [
@@ -73,24 +73,24 @@ leftServices.forEach((s, i) => {
   addText(56, 468 - i * 18, 'F1', 9.8, 0.15, 0.19, 0.25, s)
 })
 rightServices.forEach((s, i) => {
-  addRect(306, 469 - i * 18, 5, 5, 0.0, 0.373, 0.659)
+  addRect(306, 469 - i * 18, 5, 5, 0.0, 0.373, 0.671)
   addText(318, 468 - i * 18, 'F1', 9.8, 0.15, 0.19, 0.25, s)
 })
 
 // Industries Served
-addText(44, 360, 'F2', 13, 0.0, 0.373, 0.659, 'INDUSTRIES SERVED')
+addText(44, 360, 'F2', 13, 0.0, 0.373, 0.671, 'INDUSTRIES SERVED')
 addRect(44, 353, 52, 2, 0.0, 0.651, 0.314)
 addText(44, 333, 'F1', 10, 0.15, 0.19, 0.25, 'Sugar   |   Cement   |   Beverages   |   Chemicals   |   Steel   |   Paper   |   Water Treatment')
 addText(44, 315, 'F1', 9.2, 0.33, 0.33, 0.33, 'Specialized sugar industry lifecycle support: Crushing, Processing, Refining & Packaging.')
 
 // OEM Technology Brands
-addText(44, 280, 'F2', 13, 0.0, 0.373, 0.659, 'MULTI-BRAND OEM EXPERTISE & PARTNERS')
+addText(44, 280, 'F2', 13, 0.0, 0.373, 0.671, 'MULTI-BRAND OEM EXPERTISE & PARTNERS')
 addRect(44, 273, 52, 2, 0.0, 0.651, 0.314)
 addText(44, 253, 'F1', 10, 0.15, 0.19, 0.25, 'Inovance   |   ABB   |   Siemens   |   Danfoss   |   Omron')
 addText(44, 236, 'F1', 10, 0.15, 0.19, 0.25, 'Weintek   |   Schneider   |   Eaton   |   Mitsubishi   |   Polycab')
 
 // Evolution highlights
-addText(44, 200, 'F2', 13, 0.0, 0.373, 0.659, 'KEY MILESTONES')
+addText(44, 200, 'F2', 13, 0.0, 0.373, 0.671, 'KEY MILESTONES')
 addRect(44, 193, 52, 2, 0.0, 0.651, 0.314)
 addText(44, 174, 'F1', 9.5, 0.15, 0.19, 0.25, '2017: Founded   |   2019: Trading Launched   |   2020: Control Panel Manufacturing')
 addText(44, 157, 'F1', 9.5, 0.15, 0.19, 0.25, '2023: 1.62 Acres in SIPCOT   |   2024: Rebranded to ElectCare   |   2025: Private Limited')

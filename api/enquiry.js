@@ -57,7 +57,7 @@ export default async function handler(req, res) {
 
   const html = `
     <div style="font-family: Arial, sans-serif; color: #0f1b2a; max-width: 600px;">
-      <div style="background: linear-gradient(90deg, #005FA8, #00A650); padding: 16px 20px; border-radius: 8px 8px 0 0;">
+      <div style="background: linear-gradient(90deg, #005FAB, #00A650); padding: 16px 20px; border-radius: 8px 8px 0 0;">
         <h2 style="margin: 0; color: #ffffff; font-size: 18px;">New Website Enquiry — Electcare Global</h2>
       </div>
       <div style="border: 1px solid #d7e0ea; border-top: 0; padding: 20px; border-radius: 0 0 8px 8px;">

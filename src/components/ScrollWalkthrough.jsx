@@ -671,7 +671,7 @@ export default function ScrollWalkthrough() {
               >
                 <defs>
                   <linearGradient id={ringGradId} x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#005FA8" />
+                    <stop offset="0%" stopColor="#005FAB" />
                     <stop offset="100%" stopColor="#00A650" />
                   </linearGradient>
                 </defs>

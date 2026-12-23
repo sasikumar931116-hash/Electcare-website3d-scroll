@@ -105,7 +105,14 @@ export default function TrustSection() {
         <div className="trust-certifications">
           <Sample />
           <div className="trust-certifications__list">
-            {certs.map(cert => <span key={cert}>{cert}</span>)}
+            {certs.map(cert => (
+              <span key={cert} className="trust-oem-tile">
+                <i className="trust-oem-mono" aria-hidden="true">
+                  {cert.slice(0, 2).toUpperCase()}
+                </i>
+                {cert}
+              </span>
+            ))}
           </div>
           <div className="trust-profile">
             <Sample />

@@ -4,7 +4,10 @@ import FxCard from './FxCard'
 
 export default function CTABanner({ animateCard = false }) {
   const banner = (
-    <div className={`${animateCard ? '' : 'premium-card '}container relative mx-auto max-w-5xl overflow-hidden rounded-3xl bg-gradient-to-r from-emerald-600 via-teal-600 to-sky-600 px-6 py-14 text-center text-white shadow-xl`}>
+    <div
+      className={`${animateCard ? '' : 'premium-card '}container relative mx-auto max-w-5xl overflow-hidden rounded-3xl px-6 py-14 text-center text-white shadow-xl`}
+      style={{ background: 'linear-gradient(110deg, #005FAB, #00A650)' }}
+    >
       <div className="absolute -top-16 -right-16 w-48 h-48 bg-white/10 rounded-full blur-2xl pointer-events-none" />
       <div className="absolute -bottom-16 -left-16 w-48 h-48 bg-sky-300/20 rounded-full blur-2xl pointer-events-none" />
       <span className="eyebrow eyebrow-on-dark relative z-10">Talk to our team</span>

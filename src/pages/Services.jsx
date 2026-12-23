@@ -5,6 +5,7 @@ import Picture from '../components/Picture.jsx'
 import Reveal from '../motion/Reveal.jsx'
 import CoreHighlights from '../components/CoreHighlights.jsx'
 import MaintenanceSection from '../components/MaintenanceSection'
+import FaqSection from '../components/FaqSection.jsx'
 import CTABanner from '../components/CTABanner'
 import {
   Wrench,
@@ -269,9 +270,79 @@ export default function Services() {
 
       <CoreHighlights />
       <ServiceExplorer />
+      <CaseStudies />
       <MaintenanceSection />
       <PartnerLogos />
+      <FaqSection />
       <CTABanner />
     </div>
+  )
+}
+
+function CaseStudies() {
+  const cases = [
+    {
+      tag: 'Sugar Mill Drives',
+      title: 'Zero-Interruption Crushing Season Readiness',
+      challenge: 'High-torque cane mill VFDs and legacy MCC panels risked unplanned stoppages during peak crushing.',
+      solution: 'Preventive diagnostics, drive tuning, genuine OEM spare stocking, and dedicated AMC inspection schedules.',
+      outcome: 'Higher uptime continuity and faster fault isolation across continuous shifts.',
+    },
+    {
+      tag: 'Panel Retrofitting',
+      title: 'Legacy Control Panel Modernization',
+      challenge: 'Outdated relay logic and aging switchgear increased maintenance cost and tripped production lines.',
+      solution: 'Targeted enclosure retrofit with modern PLC, HMI, and multi-brand variable frequency drives.',
+      outcome: 'Extended machinery life and improved energy efficiency without full line replacement.',
+    },
+    {
+      tag: '24/7 Lifecycle Support',
+      title: 'Rapid Remote & On-Site Recovery',
+      challenge: 'Process plants needed immediate expert diagnostics when electrical faults struck outside business hours.',
+      solution: 'Combined online remote troubleshooting with fast-dispatch field engineers from Hosur.',
+      outcome: 'Reduced mean time to recovery and predictable maintenance coverage under CMC.',
+    },
+  ]
+
+  return (
+    <section className="section bp-grid-bg" style={{ backgroundColor: 'var(--surface-2)' }}>
+      <div className="container">
+        <Reveal className="text-center mb-12">
+          <AccentDots centered />
+          <span className="eyebrow">Typical engagements</span>
+          <h2>How We Solve Plant Challenges</h2>
+          <p className="mx-auto max-w-2xl" style={{ color: 'var(--text-muted)' }}>
+            Challenge → Solution → Outcome across continuous manufacturing environments.
+          </p>
+        </Reveal>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {cases.map((item, i) => (
+            <Reveal key={item.title} delay={i * 0.08}>
+              <article
+                className="premium-card h-full rounded-2xl border p-6 flex flex-col gap-3"
+                style={{ borderColor: 'var(--border)', background: 'var(--surface)' }}
+              >
+                <span
+                  className="inline-flex w-fit items-center rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider"
+                  style={{ background: 'linear-gradient(110deg, #005FAB, #00A650)', color: '#ffffff' }}
+                >
+                  {item.tag}
+                </span>
+                <h3 className="card-heading" style={{ color: 'var(--text)' }}>{item.title}</h3>
+                <p className="small-copy" style={{ color: 'var(--text-muted)', marginBottom: 0 }}>
+                  <strong style={{ color: '#005FAB' }}>Challenge:</strong> {item.challenge}
+                </p>
+                <p className="small-copy" style={{ color: 'var(--text-muted)', marginBottom: 0 }}>
+                  <strong style={{ color: '#005FAB' }}>Solution:</strong> {item.solution}
+                </p>
+                <p className="small-copy" style={{ color: 'var(--text)', marginBottom: 0 }}>
+                  <strong style={{ color: '#00A650' }}>Outcome:</strong> {item.outcome}
+                </p>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
   )
 }

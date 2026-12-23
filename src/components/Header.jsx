@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { Moon, Sun } from 'lucide-react'
 import { DUR, EASE } from '../motion/motion.js'
+import { prefetchRoute } from '../motion/routePrefetch.js'
 import BrandLogo from './BrandLogo.jsx'
 import './header.css'
 
@@ -14,14 +16,29 @@ const LINKS = [
   ['/contact', 'Contact Us'],
 ]
 
+function getInitialTheme() {
+  if (typeof window === 'undefined') return 'light'
+  const saved = window.localStorage.getItem('electcare-theme')
+  if (saved === 'light' || saved === 'dark') return saved
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+}
+
 export default function Header() {
   const [scrolled, setScrolled] = useState(false)
+  const [theme, setTheme] = useState(getInitialTheme)
   const { pathname } = useLocation()
   const [menuPath, setMenuPath] = useState(null)
   const open = menuPath === pathname
   const reduceMotion = useReducedMotion()
   const mobileMenuRef = useRef(null)
   const burgerRef = useRef(null)
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme)
+    window.localStorage.setItem('electcare-theme', theme)
+    const metaTheme = document.querySelector('meta[name="theme-color"]')
+    if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#041d35' : '#005FAB')
+  }, [theme])
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40)
@@ -76,6 +93,7 @@ export default function Header() {
 
   const closeMenu = () => setMenuPath(null)
   const toggleMenu = () => setMenuPath(current => current === pathname ? null : pathname)
+  const toggleTheme = () => setTheme(current => current === 'dark' ? 'light' : 'dark')
   const solid = scrolled || pathname !== '/'
 
   return (
@@ -87,22 +105,57 @@ export default function Header() {
         <Link
           to="/"
           className="brand-lockup brand-lockup--header hdr__logo"
-          aria-label="Electcare Solutions home"
+          aria-label="Electcare Global Private Limited home"
           onClick={closeMenu}
+          onMouseEnter={() => prefetchRoute('/')}
+          onFocus={() => prefetchRoute('/')}
         >
           <BrandLogo />
         </Link>
 
         <nav className="hdr__nav" aria-label="Main navigation">
-          {LINKS.map(([to, label]) => (
-            <NavLink key={to} to={to} end={to === '/'} className="text-white">
-              {label}
-            </NavLink>
-          ))}
+          {LINKS.map(([to, label]) => {
+            const active = pathname === to
+            return (
+              <NavLink
+                key={to}
+                to={to}
+                end={to === '/'}
+                className="text-white"
+                onMouseEnter={() => prefetchRoute(to)}
+                onFocus={() => prefetchRoute(to)}
+              >
+                <span>{label}</span>
+                {active && (
+                  <motion.span
+                    layoutId="hdr-active-indicator"
+                    className="hdr__active-line"
+                    aria-hidden="true"
+                    transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                  />
+                )}
+              </NavLink>
+            )
+          })}
         </nav>
 
-        <Link to="/contact" className="hdr__cta btn-primary text-white">
-          Request a Quote
+        <button
+          type="button"
+          className="hdr__theme-btn"
+          onClick={toggleTheme}
+          aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+          title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+        >
+          {theme === 'dark' ? <Sun size={17} aria-hidden="true" /> : <Moon size={17} aria-hidden="true" />}
+        </button>
+
+        <Link
+          to="/contact"
+          className="hdr__cta btn-primary text-white"
+          onMouseEnter={() => prefetchRoute('/contact')}
+          onFocus={() => prefetchRoute('/contact')}
+        >
+          <span>Request a Quote</span>
         </Link>
 
         <button
@@ -147,6 +200,7 @@ export default function Header() {
                   end={to === '/'}
                   className="text-white"
                   onClick={closeMenu}
+                  onFocus={() => prefetchRoute(to)}
                 >
                   {label}
                 </NavLink>

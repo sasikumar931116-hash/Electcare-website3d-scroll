@@ -5,7 +5,7 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#005FA8" />
+    <meta name="theme-color" content="#005FAB" />
     <meta
       name="description"
       content="Precision-engineered electrical control panels, industrial automation, sugarcane mill solutions, genuine OEM spares, and 24/7 maintenance support across India."
@@ -41,20 +41,44 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "LocalBusiness",
-        "name": "Electcare Global Private Limited",
-        "url": "https://electcareglobal.com/",
-        "description": "Electrical services, control panel manufacturing, trading, industrial automation, and genuine spare supply solutions for industries across India.",
-        "telephone": "+918870719804",
-        "email": "venugopal@svgelectric.com",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "Plot No.136, 7th Cross, Behind Brooke Bond, Kamaraj Nagar, Chinnaelasagiri, Sipcot",
-          "addressLocality": "Hosur",
-          "addressRegion": "Tamil Nadu",
-          "postalCode": "635126",
-          "addressCountry": "IN"
-        }
+        "@graph": [
+          {
+            "@type": "LocalBusiness",
+            "name": "Electcare Global Private Limited",
+            "url": "https://electcareglobal.com/",
+            "description": "Electrical services, control panel manufacturing, trading, industrial automation, and genuine spare supply solutions for industries across India.",
+            "telephone": "+918870719804",
+            "email": "venugopal@svgelectric.com",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Plot No.136, 7th Cross, Behind Brooke Bond, Kamaraj Nagar, Chinnaelasagiri, Sipcot",
+              "addressLocality": "Hosur",
+              "addressRegion": "Tamil Nadu",
+              "postalCode": "635126",
+              "addressCountry": "IN"
+            }
+          },
+          {
+            "@type": "Service",
+            "serviceType": "Industrial Electrical Services & Control Panel Automation",
+            "provider": {
+              "@type": "Organization",
+              "name": "Electcare Global Private Limited"
+            },
+            "areaServed": "IN",
+            "hasOfferCatalog": {
+              "@type": "OfferCatalog",
+              "name": "Electcare Industrial Solutions",
+              "itemListElement": [
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Control Panel Manufacturing & Retrofitting" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Multi-Brand VFD, PLC, HMI & SCADA Servicing" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Annual & Comprehensive Maintenance Contracts (AMC/CMC)" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Genuine OEM Spare Parts Supply" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "24/7 On-Site & Remote Technical Support" } }
+              ]
+            }
+          }
+        ]
       }
     </script>
   </head>

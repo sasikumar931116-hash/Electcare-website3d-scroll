@@ -1,10 +1,10 @@
 body.theme-solid{
-  --ts-blue:#005FA8;--ts-blue-hover:#004A85;--ts-navy:#062A4D;--ts-pale:#E8F1F9;--ts-line:#CFE0F0;
-  --ts-green:#00A650;--ts-green-dark:#007A38;--ts-grey:#555555;
-  --grad:linear-gradient(90deg, #005FA8, #00A650);
+  --ts-blue:#005FAB;--ts-blue-hover:#004b88;--ts-navy:#041d35;--ts-pale:#EBF2F8;--ts-line:#CFE0EF;
+  --ts-green:#00A650;--ts-green-dark:#00A650;--ts-grey:#555555;
+  --grad:linear-gradient(90deg, #005FAB, #00A650);
   --primary:var(--ts-blue);--primary-hover:var(--ts-blue-hover);--primary-text:var(--ts-blue);
-  --accent:var(--ts-green);--accent-text:var(--ts-green-dark);
-  --glow-accent:0 8px 22px rgb(6 42 77/.25);--glow-primary:0 8px 22px rgb(6 42 77/.25);
+  --accent:var(--ts-green);--accent-text:var(--ts-green);
+  --glow-accent:0 8px 22px rgb(0 166 80/.25);--glow-primary:0 8px 22px rgb(0 95 171/.25);
 }
 
 body.theme-solid {
@@ -480,8 +480,8 @@ body.theme-solid .link-u {
 }
 
 body.theme-solid .scroll-progress {
-  background-color: var(--ts-blue);
-  background-image: linear-gradient(90deg, #005FA8, #00A650);
+  background-color: #005FAB;
+  background-image: linear-gradient(90deg, #005FAB, #00A650);
 }
 
 body.theme-solid .back-to-top.btn-ghost {

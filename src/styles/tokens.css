@@ -1,38 +1,39 @@
 :root {
-  --blue: #005FA8;
+  /* Strict Electcare Global Brand Palette */
+  --blue: #005FAB;
   --green: #00A650;
   --grey: #555555;
 
-  --primary: var(--blue);
-  --primary-hover: #004a85;
-  --primary-text: #005FA8;
-  --accent: var(--green);
-  --accent-text: #007A38;
-  --accent-bg: #007A38;
-  --navy: #062a4d;
+  --primary: #005FAB;
+  --primary-hover: #004b88;
+  --primary-text: #005FAB;
+  --accent: #00A650;
+  --accent-text: #00A650;
+  --accent-bg: #00A650;
+  --navy: #041d35;
 
-  --bg: #f5f8fb;
+  --bg: #f4f7fa;
   --surface: #ffffff;
-  --surface-2: #eaf0f6;
+  --surface-2: #eaf1f7;
   --text: #0f1b2a;
-  --text-muted: #5a6676;
-  --border: #d7e0ea;
+  --text-muted: #555555;
+  --border: #d4e0eb;
 
-  --grad: linear-gradient(135deg, var(--blue), var(--green));
-  --grad-accessible: linear-gradient(110deg, var(--accent-text), var(--blue));
-  --grad-button: linear-gradient(110deg, var(--blue), var(--accent-bg));
-  --ring: color-mix(in srgb, var(--blue) 50%, var(--green));
+  --grad: linear-gradient(135deg, #005FAB, #00A650);
+  --grad-accessible: linear-gradient(110deg, #005FAB, #00A650);
+  --grad-button: linear-gradient(110deg, #005FAB, #00A650);
+  --ring: color-mix(in srgb, #005FAB 50%, #00A650);
   --radius-sm: 8px;
   --radius: 14px;
   --radius-lg: 22px;
-  --shadow-1: 0 1px 2px rgb(6 42 77 / 0.06), 0 4px 14px rgb(6 42 77 / 0.07);
-  --shadow-2: 0 14px 44px rgb(6 42 77 / 0.18);
-  --glow-accent: 0 10px 26px rgb(0 174 77 / 0.35);
-  --glow-primary: 0 10px 26px rgb(0 92 164 / 0.2), 0 10px 26px rgb(0 174 77 / 0.18);
-  --on-dark: #eaf1f8;
-  --on-dark-muted: #c5d3e1;
-  --on-dark-accent: #3fd47f;
-  --on-navy-primary: #5aa9e6;
+  --shadow-1: 0 1px 2px rgb(4 29 53 / 0.06), 0 4px 14px rgb(4 29 53 / 0.07);
+  --shadow-2: 0 14px 44px rgb(4 29 53 / 0.16);
+  --glow-accent: 0 10px 26px rgb(0 166 80 / 0.28);
+  --glow-primary: 0 10px 26px rgb(0 95 171 / 0.22), 0 10px 26px rgb(0 166 80 / 0.16);
+  --on-dark: #ffffff;
+  --on-dark-muted: #dce6f0;
+  --on-dark-accent: #00A650;
+  --on-navy-primary: #63b0ee;
   --transparent: transparent;
   color-scheme: light;
 }
@@ -41,14 +42,14 @@
   :root:not([data-theme="light"]) {
     --bg: #071320;
     --surface: #0e1e30;
-    --surface-2: #132840;
-    --text: #eaf1f8;
-    --text-muted: #9fb0c4;
-    --border: #21384f;
-    --primary-text: #5aa9e6;
-    --accent-text: #3fd47f;
-    --grad-accessible: linear-gradient(110deg, var(--on-dark-accent), var(--on-navy-primary));
-    --ring: rgb(90 169 230 / 0.3);
+    --surface-2: #12263c;
+    --text: #eef4fa;
+    --text-muted: #b8c6d4;
+    --border: #203952;
+    --primary-text: #59aae8;
+    --accent-text: #00A650;
+    --grad-accessible: linear-gradient(110deg, #005FAB, #00A650);
+    --ring: rgb(0 166 80 / 0.45);
     color-scheme: dark;
   }
 }
@@ -56,14 +57,14 @@
 :root[data-theme="dark"] {
   --bg: #071320;
   --surface: #0e1e30;
-  --surface-2: #132840;
-  --text: #eaf1f8;
-  --text-muted: #9fb0c4;
-  --border: #21384f;
-  --primary-text: #5aa9e6;
-  --accent-text: #3fd47f;
-  --grad-accessible: linear-gradient(110deg, var(--on-dark-accent), var(--on-navy-primary));
-  --ring: rgb(90 169 230 / 0.3);
+  --surface-2: #12263c;
+  --text: #eef4fa;
+  --text-muted: #b8c6d4;
+  --border: #203952;
+  --primary-text: #59aae8;
+  --accent-text: #00A650;
+  --grad-accessible: linear-gradient(110deg, #005FAB, #00A650);
+  --ring: rgb(0 166 80 / 0.45);
   color-scheme: dark;
 }
 
@@ -73,7 +74,7 @@ body {
 }
 
 a {
-  color: var(--accent-text);
+  color: var(--primary-text);
 }
 
 .bg-navy {
@@ -89,16 +90,80 @@ a {
 }
 
 .btn-primary {
-  background-color: var(--blue);
-  background-image: var(--grad-button);
-  color: var(--on-dark);
+  background-color: #005FAB;
+  background-image: linear-gradient(110deg, #005FAB, #00A650);
+  color: #ffffff;
 }
 
 .btn-primary:hover {
-  background-image: var(--grad-button);
+  background-image: linear-gradient(110deg, #005FAB, #00A650);
   box-shadow: var(--glow-primary);
 }
 
 .eyebrow {
-  color: var(--accent-text);
+  color: var(--primary-text);
+}
+
+/* Accessible skip-to-content link */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 9999;
+  padding: 0.65rem 1.1rem;
+  border-radius: 999px;
+  background: linear-gradient(110deg, #005FAB, #00A650);
+  color: #ffffff !important;
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-decoration: none;
+  transform: translateY(-200%);
+  transition: transform 0.18s ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* Subtle blueprint-grid divider surface for sub-pages */
+.bp-grid-bg {
+  background-image:
+    linear-gradient(rgb(0 95 171 / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(0 166 80 / 0.045) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+/* Route lazy-loading top shimmer */
+.route-loading {
+  position: relative;
+  min-height: 100vh;
+}
+
+.route-loading::before {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 300;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #005FAB, #00A650, transparent);
+  background-size: 200% 100%;
+  animation: route-shimmer 1.1s linear infinite;
+  content: '';
+}
+
+@keyframes route-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-loading::before {
+    animation: none;
+    background: linear-gradient(90deg, #005FAB, #00A650);
+  }
 }

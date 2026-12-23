@@ -1,10 +1,11 @@
 import { useState } from 'react'
+import { Mail, MessageCircle } from 'lucide-react'
 
 const CONTACT_PATTERN = /^(\+?\d[\d\s()-]{7,}|[^\s@]+@[^\s@]+\.[^\s@]+)$/
 
 export default function ContactForm() {
   const [status, setStatus] = useState('idle')
-  const [serverError, setServerError] = useState('')
+  const [channel, setChannel] = useState('')
   const [errors, setErrors] = useState({})
 
   const handleChange = (event) => {
@@ -15,15 +16,9 @@ export default function ContactForm() {
       delete next[field]
       return next
     })
-    if (status === 'error') {
-      setStatus('idle')
-      setServerError('')
-    }
   }
 
-  const handleSubmit = async (event) => {
-    event.preventDefault()
-    const form = event.currentTarget
+  const validateAndRead = (form) => {
     const formData = new FormData(form)
     const values = {
       name: String(formData.get('name') ?? '').trim(),
@@ -42,39 +37,62 @@ export default function ContactForm() {
     }
 
     setErrors(nextErrors)
-    if (Object.keys(nextErrors).length > 0) return
+    if (Object.keys(nextErrors).length > 0 || values.botField) return null
+    return values
+  }
 
-    setStatus('sending')
-    setServerError('')
-    try {
-      const response = await fetch('/api/enquiry', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(values),
-      })
-      const data = await response.json().catch(() => ({}))
-      if (!response.ok) {
-        throw new Error(
-          data.error ||
-            "We couldn't send your enquiry. Please call +91 8870719804 or email venugopal@svgelectric.com.",
-        )
-      }
-      form.reset()
-      setStatus('done')
-    } catch (err) {
-      setServerError(
-        err instanceof Error
-          ? err.message
-          : "We couldn't send your enquiry. Please call +91 8870719804 or try again.",
-      )
-      setStatus('error')
-    }
+  const sendViaWhatsApp = (event) => {
+    event.preventDefault()
+    const form = event.currentTarget
+    const values = validateAndRead(form)
+    if (!values) return
+
+    const text = [
+      'Hello Electcare Global Private Limited,',
+      '',
+      `Name: ${values.name}`,
+      `Contact: ${values.contact}`,
+      `Enquiry: ${values.message}`,
+    ].join('\n')
+
+    window.open(
+      `https://wa.me/918870719804?text=${encodeURIComponent(text)}`,
+      '_blank',
+      'noopener,noreferrer',
+    )
+    setChannel('WhatsApp')
+    setStatus('done')
+    form.reset()
+  }
+
+  const sendViaEmail = (event) => {
+    const form = event.currentTarget.form
+    if (!form) return
+    const values = validateAndRead(form)
+    if (!values) return
+
+    const subject = `Website Enquiry from ${values.name} — Electcare Global`
+    const body = [
+      `Name: ${values.name}`,
+      `Phone / Email: ${values.contact}`,
+      '',
+      'Message:',
+      values.message,
+    ].join('\n')
+
+    window.location.href = `mailto:venugopal@svgelectric.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+    setChannel('Email')
+    setStatus('done')
+    form.reset()
   }
 
   if (status === 'done') {
     return (
       <div className="form-ok" role="status">
-        <p>Thank you. We have received your enquiry and will get back to you shortly.</p>
+        <p>
+          <strong>Ready to send via {channel}!</strong> Please finish sending the pre-filled message in your {channel} app. You can also reach us directly at{' '}
+          <a href="tel:+918870719804" className="link-u font-semibold">+91 8870719804</a>.
+        </p>
         <button type="button" className="btn-ghost mt-4" onClick={() => setStatus('idle')}>
           Send another enquiry
         </button>
@@ -84,10 +102,9 @@ export default function ContactForm() {
 
   return (
     <form
-      onSubmit={handleSubmit}
+      onSubmit={sendViaWhatsApp}
       onChange={handleChange}
       noValidate
-      aria-busy={status === 'sending'}
       className="enq"
     >
       <p className="enq__honeypot" hidden>
@@ -138,16 +155,19 @@ export default function ContactForm() {
         {errors.message && <small id="enquiry-message-error" role="alert">{errors.message}</small>}
       </label>
 
-      <button type="submit" className="btn-primary w-full" disabled={status === 'sending'}>
-        {status === 'sending' ? 'Sending enquiry…' : 'Send enquiry'}
-        <span className="arrow" aria-hidden="true">→</span>
-      </button>
-      {status === 'error' && (
-        <small role="alert">
-          {serverError ||
-            "We couldn't send your enquiry. Please call +91 8870719804 or email venugopal@svgelectric.com."}
-        </small>
-      )}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+        <button type="submit" className="btn-primary w-full">
+          <MessageCircle size={17} aria-hidden="true" />
+          <span>Send via WhatsApp</span>
+        </button>
+        <button type="button" onClick={sendViaEmail} className="btn-ghost w-full">
+          <Mail size={17} aria-hidden="true" />
+          <span>Send via Email</span>
+        </button>
+      </div>
+      <p className="small-copy" style={{ color: 'var(--text-muted)', marginTop: '0.25rem' }}>
+        No login required — opens a ready-to-send message directly to our team.
+      </p>
     </form>
   )
 }

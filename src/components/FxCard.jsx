@@ -18,18 +18,35 @@ export default function FxCard({ children, index = 0, className = '' }) {
 
     const x = event.clientX - bounds.left
     const y = event.clientY - bounds.top
+    const normX = (x / bounds.width) - 0.5
+    const normY = (y / bounds.height) - 0.5
+
     element.style.setProperty('--mx', `${x}px`)
     element.style.setProperty('--my', `${y}px`)
+    element.style.setProperty('--rx', `${(-normY * 4.5).toFixed(2)}deg`)
+    element.style.setProperty('--ry', `${(normX * 4.5).toFixed(2)}deg`)
+  }
+
+  const onLeave = () => {
+    const element = ref.current
+    if (!element) return
+    element.style.setProperty('--rx', '0deg')
+    element.style.setProperty('--ry', '0deg')
   }
 
   return (
     <motion.div
-      initial={reduceMotion ? false : { opacity: 0, y: 40 }}
+      initial={reduceMotion ? false : { opacity: 0, y: 36 }}
       whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-80px' }}
       transition={{ duration: reduceMotion ? 0 : DUR.base, delay: reduceMotion ? 0 : index * 0.08, ease: EASE }}
     >
-      <div ref={ref} onPointerMove={onMove} className={`fx-card ${className}`}>
+      <div
+        ref={ref}
+        onPointerMove={onMove}
+        onPointerLeave={onLeave}
+        className={`fx-card ${className}`}
+      >
         {children}
       </div>
     </motion.div>

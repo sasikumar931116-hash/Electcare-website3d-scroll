@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { Mail, MapPin, Phone } from 'lucide-react'
+import { prefetchRoute } from '../motion/routePrefetch.js'
 import BrandLogo from './BrandLogo'
 
 const LINKS = [
@@ -16,7 +17,7 @@ export default function Footer() {
     <footer className="bg-navy text-[var(--on-dark)]">
       <div className="container grid grid-cols-1 gap-10 py-12 md:grid-cols-3">
         <div>
-          <Link to="/" aria-label="Electcare Solutions home" className="brand-lockup brand-lockup--footer">
+          <Link to="/" aria-label="Electcare Global Private Limited home" className="brand-lockup brand-lockup--footer">
             <BrandLogo />
           </Link>
           <p className="mt-4 max-w-sm leading-relaxed text-[var(--on-dark-muted)]">
@@ -32,6 +33,8 @@ export default function Footer() {
                 <Link
                   to={to}
                   end={to === '/'}
+                  onMouseEnter={() => prefetchRoute(to)}
+                  onFocus={() => prefetchRoute(to)}
                   className="text-[var(--on-dark-muted)] transition-colors hover:text-[var(--on-dark-accent)]"
                 >
                   {label}
@@ -72,7 +75,7 @@ export default function Footer() {
 
       <div className="border-t border-white/15">
         <div className="container flex flex-col gap-2 py-4 text-sm text-[var(--on-dark-muted)] sm:flex-row sm:items-center sm:justify-between">
-          <p>(c) 2026 Electcare. All rights reserved.</p>
+          <p>© 2026 Electcare Global Private Limited. All rights reserved.</p>
           <p>CIN: U27331TN2024PLC173781</p>
         </div>
       </div>

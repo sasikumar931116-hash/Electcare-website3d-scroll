@@ -3,22 +3,32 @@
   overflow: hidden;
   border-radius: var(--radius);
   border: 1px solid var(--border);
-  transition: transform var(--motion-fast) var(--motion-ease), border-color var(--motion-fast) var(--motion-ease), box-shadow var(--motion-fast) var(--motion-ease);
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transform-style: preserve-3d;
+  transition:
+    transform 0.22s var(--motion-ease),
+    border-color var(--motion-fast) var(--motion-ease),
+    box-shadow var(--motion-fast) var(--motion-ease);
 }
 
 .fx-card::before {
   position: absolute;
   inset: 0;
+  z-index: 2;
   pointer-events: none;
-  background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--primary) 22%, transparent), color-mix(in srgb, var(--accent) 12%, transparent) 38%, transparent 65%);
+  background: radial-gradient(
+    280px circle at var(--mx, 50%) var(--my, 50%),
+    rgb(0 95 171 / 0.16),
+    rgb(0 166 80 / 0.1) 42%,
+    transparent 68%
+  );
   content: '';
   opacity: 0;
   transition: opacity var(--motion-fast) var(--motion-ease);
 }
 
 .fx-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--accent);
+  border-color: #00A650;
   box-shadow: var(--shadow-2);
 }
 

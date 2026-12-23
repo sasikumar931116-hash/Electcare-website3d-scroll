@@ -1,6 +1,8 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 
+const SITE_URL = 'https://electcareglobal.com'
+
 const ROUTE_META = {
   '/': {
     title: 'Electcare Global Private Limited | Sugarcane & Industrial Automation',
@@ -45,16 +47,22 @@ export default function RouteMeta() {
 
   useEffect(() => {
     const meta = ROUTE_META[pathname] ?? DEFAULT_META
+    const canonicalUrl = `${SITE_URL}${pathname === '/' ? '/' : pathname}`
+
     document.title = meta.title
 
-    const descEl = document.querySelector('meta[name="description"]')
-    if (descEl) descEl.setAttribute('content', meta.description)
+    const setMeta = (selector, attr, value) => {
+      const el = document.querySelector(selector)
+      if (el) el.setAttribute(attr, value)
+    }
 
-    const ogTitle = document.querySelector('meta[property="og:title"]')
-    if (ogTitle) ogTitle.setAttribute('content', meta.title)
-
-    const ogDesc = document.querySelector('meta[property="og:description"]')
-    if (ogDesc) ogDesc.setAttribute('content', meta.description)
+    setMeta('meta[name="description"]', 'content', meta.description)
+    setMeta('meta[property="og:title"]', 'content', meta.title)
+    setMeta('meta[property="og:description"]', 'content', meta.description)
+    setMeta('meta[property="og:url"]', 'content', canonicalUrl)
+    setMeta('meta[name="twitter:title"]', 'content', meta.title)
+    setMeta('meta[name="twitter:description"]', 'content', meta.description)
+    setMeta('link[rel="canonical"]', 'href', canonicalUrl)
   }, [pathname])
 
   return null

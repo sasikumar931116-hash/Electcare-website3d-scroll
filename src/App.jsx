@@ -3,6 +3,7 @@ import { Routes, Route, useLocation } from 'react-router-dom'
 import { DUR, EASE } from './motion/motion.js'
 import Intro from './motion/Intro.jsx'
 import PageTransition from './motion/PageTransition.jsx'
+import ErrorBoundary from './components/ErrorBoundary.jsx'
 import Header from './components/Header'
 import WhatsAppFloat from './components/WhatsAppFloat.jsx'
 import ScrollProgress from './components/ScrollProgress.jsx'
@@ -22,13 +23,19 @@ function App() {
   const { pathname } = useLocation()
 
   return (
-    <>
+    <ErrorBoundary>
       <style>{`:root{--motion-fast:${DUR.fast}s;--motion-base:${DUR.base}s;--motion-slow:${DUR.slow}s;--motion-ease:cubic-bezier(${EASE.join(',')})}`}</style>
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
       <RouteMeta />
       <Intro />
       <div className="flex min-h-screen flex-col">
         <Header />
-        <main className={`flex-1${pathname !== '/' && pathname !== '/contact' ? ' app-main--offset' : ''}`}>
+        <main
+          id="main-content"
+          className={`flex-1${pathname !== '/' && pathname !== '/contact' ? ' app-main--offset' : ''}`}
+        >
           <PageTransition>
             <Suspense fallback={<div className="route-loading" aria-hidden="true" />}>
               <Routes>
@@ -48,7 +55,7 @@ function App() {
         <ScrollProgress />
         <BackToTop />
       </div>
-    </>
+    </ErrorBoundary>
   )
 }
 
